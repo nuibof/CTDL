@@ -25,6 +25,7 @@ endif()
 # ==============================================================================
 add_library(Core STATIC
     src/core/Core.cpp
+    src/core/PhoneDirectory.cpp
 )
 target_include_directories(Core
     PUBLIC
@@ -100,4 +101,5 @@ endif()
 
 if (MSVC)
     set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT App)
+    set_property(TARGET App PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
 endif()
